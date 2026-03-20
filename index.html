@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Particle Interactive System</title>
+    
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Dependencies -->
+    <!-- MediaPipe Hands & Camera Utils -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <!-- Import Map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.136.0/build/three.module.js",
+                "OrbitControls": "https://unpkg.com/three@0.136.0/examples/jsm/controls/OrbitControls.js"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <div id="ui-container">
+        <h2>Particle Core</h2>
+        
+        <div class="control-group">
+            <label>Templates</label>
+            <div class="btn-grid">
+                <button id="btn-hearts" class="template-btn active">Hearts</button>
+                <button id="btn-flowers" class="template-btn">Flowers</button>
+                <button id="btn-saturn" class="template-btn">Saturn</button>
+                <button id="btn-buddha" class="template-btn">Buddha</button>
+                <button id="btn-fireworks" class="template-btn btn-full">Fireworks</button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label>Particle Color</label>
+            <input type="color" id="color-picker" value="#00d2ff">
+        </div>
+
+        <div id="status-container">
+            <p id="status">Initializing AI Camera...</p>
+        </div>
+    </div>
+    
+    <video id="video-element" autoplay playsinline></video>
+
+    <!-- External Module -->
+    <script type="module" src="main.js"></script>
+</body>
+</html>
